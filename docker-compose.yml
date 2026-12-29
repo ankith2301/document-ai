@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: dock-min-postgres
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: docmind
+      POSTGRES_USER: ankith
+      POSTGRES_PASSWORD: ankith
+    volumes:
+      - ytpgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ankith -d docmind"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ytpgdata:
